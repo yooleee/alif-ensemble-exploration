@@ -1,0 +1,50 @@
+diff --git a/Alif_CMSIS/Source/Driver_CPI.c b/Alif_CMSIS/Source/Driver_CPI.c
+index 7509e02..c6d5be6 100644
+--- a/Alif_CMSIS/Source/Driver_CPI.c
++++ b/Alif_CMSIS/Source/Driver_CPI.c
+@@ -1,4 +1,4 @@
+-/* Copyright (C) 2023 Alif Semiconductor - All Rights Reserved.
++/* Copyright (C) 2023, 2026 Alif Semiconductor - All Rights Reserved.
+  * Use, distribution and modification of this code is permitted under the
+  * terms stated in the Alif Semiconductor Software License Agreement
+  *
+@@ -20,6 +20,7 @@
+  ******************************************************************************/
+ 
+ /* System Includes */
++#include <stdio.h>
+ #include "RTE_Device.h"
+ #include "sys_utils.h"
+ 
+@@ -214,6 +215,7 @@ static int32_t CPIx_PowerControl(CPI_RESOURCES *CPI_RES,
+ 
+     if (CPI_RES->status.initialized == 0) {
+         /* Driver is not initialized */
++        printf("[CAMERA_POWER] driver not initialized\n");
+         return ARM_DRIVER_ERROR;
+     }
+ 
+@@ -272,6 +274,7 @@ static int32_t CPIx_PowerControl(CPI_RESOURCES *CPI_RES,
+             /* Call Camera Sensor specific init */
+             ret = cam_sensor->ops->Init();
+             if (ret != ARM_DRIVER_OK) {
++                printf("[CAMERA_POWER] sensor Init failed: %ld\n", (long)ret);
+                 return ret;
+             }
+ 
+@@ -296,6 +299,7 @@ static int32_t CPIx_PowerControl(CPI_RESOURCES *CPI_RES,
+             /*Enable MIPI CSI2*/
+             ret = Driver_MIPI_CSI2.PowerControl(ARM_POWER_FULL);
+             if (ret != ARM_DRIVER_OK) {
++                printf("[CAMERA_POWER] MIPI PowerControl(FULL) failed: %ld\n", (long)ret);
+                 return ret;
+             }
+ #endif
+@@ -304,6 +308,7 @@ static int32_t CPIx_PowerControl(CPI_RESOURCES *CPI_RES,
+             /*Enable ISP */
+             ret = Driver_ISP.PowerControl(ARM_POWER_FULL);
+             if (ret != ARM_DRIVER_OK) {
++                printf("[CAMERA_POWER] ISP PowerControl(FULL) failed: %ld\n", (long)ret);
+                 return ret;
+             }
+ #endif

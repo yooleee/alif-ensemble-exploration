@@ -1,0 +1,30 @@
+# Local upstream checkouts and downloaded Security Toolkit
+/alif_appkit-template/
+/alif_ml-embedded-evaluation-kit/
+/app-release-exec-macos/
+
+# Local reference manuals and temporary work
+/docs/*.pdf
+/work/
+.DS_Store
+
+# Generated build products and Python environments
+build/
+build_*/
+out/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.elf
+*.bin
+*.o
+*.a
+*.map
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key

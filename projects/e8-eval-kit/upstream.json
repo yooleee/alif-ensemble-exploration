@@ -1,0 +1,23 @@
+{
+  "captured": "2026-12-31",
+  "repositories": [
+    {
+      "checkout": "alif_appkit-template",
+      "url": "https://github.com/alifsemi/alif_vscode-template.git",
+      "commit": "ebbf1513edaeffad912407543fe09da3c7ec9700",
+      "patch": "patches/appkit-template.patch"
+    },
+    {
+      "checkout": "alif_ml-embedded-evaluation-kit",
+      "url": "https://github.com/alifsemi/alif_ml-embedded-evaluation-kit.git",
+      "commit": "4b8b3d4496152ed87092dbfabdc21afe704b0ee0",
+      "patch": "patches/ml-evaluation-kit.patch"
+    },
+    {
+      "checkout": "alif_ml-embedded-evaluation-kit/dependencies/cmsis-alif",
+      "url": "https://github.com/alifsemi/alif_ensemble-cmsis-dfp.git",
+      "commit": "11c3cdfbd3983815181ec4c39359c01ab916b816",
+      "patch": "patches/cmsis-alif.patch"
+    }
+  ]
+}
